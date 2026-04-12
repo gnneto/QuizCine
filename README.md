@@ -1,65 +1,105 @@
-## Como Começar
-Antes de prosseguir, é necessário executar o seguinte comando para garantir que as dependências estejam atualizadas: <br>`pip install --upgrade setuptools`
+# QuizCine 🎬
 
-Siga os passos abaixo para configurar e executar o projeto:
-1. Clone o repositório para sua máquina local. `git clone https://github.com/gnneto/QuizCine.git`
-2. Configure o ambiente virtual e instale as dependências utilizando `pip install -r requirements.txt`.
-3. Execute as migrações do banco de dados com `python manage.py migrate`.
-4. Crie um superusuário com `python manage.py createsuperuser`.
-5. Inicie o servidor de desenvolvimento com `python manage.py runserver`.
+O **QuizCine** combina entretenimento e interatividade ao oferecer aos usuários a oportunidade de explorar e descobrir novos filmes com base em suas preferências, através de um quiz cinematográfico personalizado.
 
-Acesse o site em [http://localhost:8000/](http://localhost:8000/) e a interface administrativa em [http://localhost:8000/admin/](http://localhost:8000/admin/).
+---
 
-# Documentação QuizCine
+## Tecnologias Utilizadas
 
-## Visão Geral
+- **Linguagem:** Python
+- **Framework Web:** Django + Django REST Framework
+- **Banco de Dados:** SQLite
+- **Frontend:** HTML, CSS, Bootstrap, JavaScript (jQuery)
+- **Documentação da API:** Swagger / ReDoc
+- **Containerização:** Docker + Docker Compose
+- **Controle de Versão:** Git
 
-O **QuizCine** é um projeto que combina entretenimento e interatividade ao oferecer aos usuários a oportunidade de explorar e descobrir novos filmes com base em suas preferências. O projeto consiste em um website com recursos de quiz, cadastro de usuários, perfis personalizados e uma API para fornecer informações sobre filmes e interações do usuário.
+---
 
-## Funcionalidades Principais
+## Como Rodar
 
-### 1. Quiz de Filmes
+###  Com Docker (Recomendado)
 
-Os usuários têm acesso a um quiz interativo que consiste em perguntas relacionadas a preferências cinematográficas. Com base nas respostas fornecidas, o sistema recomenda filmes correspondentes aos gostos do usuário.
+**Pré-requisitos:** [Docker](https://docs.docker.com/get-docker/) instalado.
 
-### 2. Cadastro e Perfis de Usuário
+```bash
+# 1. Clone o repositório
+git clone https://github.com/gnneto/QuizCine.git
+cd QuizCine
 
-O projeto permite que os usuários se cadastrem, criem perfis personalizados e acessem recursos exclusivos, como o histórico de respostas do quiz e a lista de filmes recomendados.
+# 2. Suba o container (migrate roda automaticamente)
+docker compose up --build
+```
 
-### 3. API de Filmes
+| URL | Descrição |
+|---|---|
+| http://localhost:8000 | Aplicação principal |
+| http://localhost:8000/admin | Painel administrativo |
+| http://localhost:8000/swagger | Documentação Swagger |
+| http://localhost:8000/redoc | Documentação ReDoc |
 
-O **QuizCine** disponibiliza uma API que fornece informações sobre filmes, incluindo detalhes como título, gênero, avaliação, diretor, data de lançamento, descrição e links relacionados. Além disso, a API oferece endpoints para interações do usuário, como respostas do quiz e filmes recomendados.
+Para rodar em background:
+```bash
+docker compose up -d
+```
 
-## Componentes do Projeto
+Para parar:
+```bash
+docker compose down
+```
 
-### 1. Configurações do Django
+---
 
-- **`QuizCine/backend/quizcine/settings.py`**: Configurações principais do Django, como autenticação, banco de dados e middleware.
+###  Sem Docker (Ambiente Virtual)
 
-### 2. API
+**Pré-requisitos:** Python 3.11
 
-- **`QuizCine/backend/quizcine/urls.py`**: Define as URLs principais do projeto, incluindo rotas para a interface administrativa do Django e rotas da API.
-- **`QuizCine/backend/website/api/serializers.py`**: Serializadores para transformar modelos em formatos que podem ser facilmente renderizados em JSON.
-- **`QuizCine/backend/website/api/viewsets.py`**: Viewsets do Django Rest Framework para gerenciar operações CRUD nas entidades do aplicativo.
+```bash
+# Atualize o setuptools antes de instalar as dependências
+pip install --upgrade setuptools
+```
 
-### 3. Modelos de Dados
+**Windows**
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-- **`QuizCine/backend/website/models.py`**: Define os modelos de dados do aplicativo, como `Filme`, `Pergunta`, `UserProfile`, etc.
+**Linux**
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
 
-### 4. Administração do Django
+```bash
+cd backend
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
 
-- **`QuizCine/backend/website/admin.py`**: Registra os modelos no painel administrativo do Django para gerenciamento.
+Acesse em: **http://localhost:8000**
 
-### 5. Visualizações
+---
 
-- **`QuizCine/backend/website/views.py`**: Contém funções de visualizações que definem o comportamento das páginas do aplicativo, como a página inicial, página de perfil, login, cadastro, quiz, etc.
-- **`QuizCine/backend/website/forms.py`**: Define formulários do Django para autenticação, cadastro de usuário e edição de perfil.
+## Estrutura do Projeto
 
-### 6. URLs
+```
+QuizCine/
+├── backend/
+│   ├── quizcine/         # Configurações do Django
+│   ├── website/          # App principal (models, views, API)
+│   │   └── api/          # Serializers e Viewsets (DRF)
+│   └── manage.py
+├── frontend/             # Templates e assets estáticos
+├── requirements.txt
+├── Dockerfile
+└── docker-compose.yml
+```
 
-- **`QuizCine/backend/website/urls.py`**: Define as URLs para as páginas do aplicativo e as rotas da API, além de integração com o `drf_yasg` para documentação da API.
-
-
+---
 
 ## Sobre a API
 
