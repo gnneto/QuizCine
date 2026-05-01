@@ -1,5 +1,5 @@
 # QuizCine 🎬
-
+ 
 O **QuizCine** combina entretenimento e interatividade ao oferecer aos usuários a oportunidade de explorar e descobrir novos filmes com base em suas preferências, através de um quiz cinematográfico personalizado.
 
 ---
